@@ -11,7 +11,7 @@ const post =()=>{
     const postId = params.postId;
     
 
-    const [postInfo, setPostInfo] = useState();
+    const [postInfo, setPostInfo] = useState([]);
 
     useEffect(()=>{
         getPost();
@@ -22,10 +22,19 @@ const post =()=>{
        setPostInfo(data)
 
     }
+   console.log(postInfo) 
     
     return(
         <div>
-            {postInfo.map(())}
+            {postInfo.map((post)=>{
+                return(
+                    <div>
+                        <img src={post.url}/>
+
+
+                    </div>
+                )
+            })}
 
             
         </div>
