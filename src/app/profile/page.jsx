@@ -3,39 +3,36 @@
 import { useRouter } from "next/navigation";
 import { supabaseClient } from "../../../lib/supabase";
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+
 
 const profile = ()=>{
     const supabase = supabaseClient();
     const router = useRouter();
-    const params = useParams();
 
+    
     const [userInfo, setUserInfo] = useState([]);
-    const [id, setId]= useState();
+    const [currentUserId, setCurrentUserId]= useState();
+    
 
-    useEffect(()=>{
-        GetUserInfo();
-        getId
-       
-
-    }, []);
-    const getId = async ()=>{
-        const con = await supabase.from("profiles").select();
-       console.log(data)
-
+    
+    const getCurrentUserId =async ()=>{
+        const response = await supabase.auth.getUser()
+        setCurrentUserId(response.data.user.id)
+     
     }
-    //  console.log(id, "ad")
- 
+   
+ console.log(currentUserId, "das")
     const GetUserInfo = async () =>{
-        const response = await supabase.from("profiles").select("*");
-
+        const response = await supabase.from("profiles").select("*").eq("id", currentUserId);
         setUserInfo(response.data)
 
-
-
-
-        
     }
+    useEffect(()=>{
+        GetUserInfo();
+        getCurrentUserId();
+
+    }, []);
+    console.log(userInfo)
     const handleBio=()=>{
         
     }

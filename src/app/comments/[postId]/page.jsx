@@ -17,6 +17,7 @@ const comments = () => {
 
   const [infos, setInfos] = useState([]);
   const [comment, setComment] = useState("");
+  const [caption , setCaption] = useState("");
 
   const getComment = async () => {
     const response = await supabase
@@ -33,8 +34,14 @@ const comments = () => {
 
     
   };
+  const getCaption = async ()=>{
+    const {data, error} = await supabase.from("posts").select("*").eq( "id", postId);
+      setCaption(data[0].caption)
+  }
+
   useEffect(() => {
     getCom();
+    getCaption();
   }, []);
 
   const backHome=()=>{
@@ -49,6 +56,9 @@ const comments = () => {
     className="absolute left-3 h-6 w-6 cursor-pointer text-neutral-900 hover:text-neutral-500"
   />
   <span className="text-sm font-semibold text-neutral-900">Comments</span>
+</div>
+    <div className="border-b border-neutral-200 px-4 py-3 text-sm text-neutral-900">
+  {caption}
 </div>
        
 
