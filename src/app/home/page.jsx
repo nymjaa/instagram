@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Heart, MessageCircle, Send, Bookmark } from "lucide-react";
 import { compareAsc, format, formatDistanceToNowStrict } from "date-fns";
+import { Search } from 'lucide-react';
 
 const home = () => {
   const supabase = supabaseClient();
@@ -57,11 +58,20 @@ const home = () => {
   const goComment = (postId) => {
     router.push(`/comments/${postId}`);
   };
+  const goSearch = ()=>{
+    router.push(`/search`)
+  }
   if (info.length === 0) return "empty";
   return (
-    <div className="flex min-h-screen flex-col items-center gap-6 bg-neutral-50 px-4 py-8">
+    <div>
+      <Card>
+        <Search onClick={()=>goSearch()}/>
+      </Card>
+         <div className="flex min-h-screen flex-col items-center gap-6 bg-neutral-50 px-4 py-8">
       {info.map((post) => {
         return (
+        
+
           <Card
             key={post.id}
             className="w-full max-w-[470px] gap-0 overflow-hidden rounded-none border border-neutral-300 bg-white p-0 shadow-none"
@@ -89,6 +99,7 @@ const home = () => {
               className="aspect-square w-full border-y border-neutral-200 bg-neutral-100 object-cover"
             />
             <div className="flex items-center gap-4 px-3 pt-3">
+             
               <Heart
                 onClick={() => toggleLike(post.id, post.like)}
                 className="h-6 w-6 cursor-pointer text-neutral-900 hover:text-neutral-500 "
@@ -114,6 +125,8 @@ const home = () => {
         );
       })}
     </div>
+    </div>
+ 
   );
 };
 export default home;

@@ -1,0 +1,34 @@
+"use client"
+
+import { useParams, useRouter } from "next/navigation";
+import { supabaseClient } from "../../../../lib/supabase";
+import { useEffect, useState } from "react";
+
+const post =()=>{
+    const router = useRouter();
+    const supabase = supabaseClient();
+    const params = useParams();
+    const postId = params.postId;
+    
+
+    const [postInfo, setPostInfo] = useState();
+
+    useEffect(()=>{
+        getPost();
+    }, []);
+
+    const getPost = async ()=>{
+        const {data}= await supabase.from("posts").select("*").eq("id", postId);
+       setPostInfo(data)
+
+    }
+    
+    return(
+        <div>
+            {postInfo.map(())}
+
+            
+        </div>
+    )
+};
+export default post;
