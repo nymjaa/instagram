@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { supabaseClient } from "../../../../lib/supabase";
 import { useEffect, useState } from "react";
 
-const post =()=>{
+const Post =()=>{
     const router = useRouter();
     const supabase = supabaseClient();
     const params = useParams();
@@ -40,4 +40,4 @@ const post =()=>{
         </div>
     )
 };
-export default post;
+export default Post;

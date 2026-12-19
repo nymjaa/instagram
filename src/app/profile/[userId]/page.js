@@ -28,13 +28,11 @@ const Profile = () => {
   const [followers, setFollowers] = useState([]);
   const [following, setFollowing] = useState([]);
   const [currentId, setCurrentId] = useState("");
-  const [changing, setChanging] = useState(
-    {
-      bio: "",
-      username: "",
-      profileImage: "",
-    },
-  );
+  const [changing, setChanging] = useState({
+    bio: "",
+    username: "",
+    profileImage: "",
+  });
 
   const getInfo = async () => {
     const response = await supabase
@@ -42,14 +40,14 @@ const Profile = () => {
       .select("*")
       .eq("id", userId)
       .single();
-      
-// .single() ni object bolj butsaadg     
-//tiimees object-yg array-d oroono
+
+    // .single() ni object bolj butsaadg
+    //tiimees object-yg array-d oroono
     setProfile([response.data]);
     // setChanging(Boolean(response.data.bio && response.data.username && response.data.profileImage)) ;
   };
-console.log(changing, "chan");
-console.log(profile, "profile")
+  console.log(changing, "chan");
+  console.log(profile, "profile");
   useEffect(() => {
     getInfo();
     getPosts();
@@ -117,9 +115,8 @@ console.log(profile, "profile")
       .update({ username: changing.username, bio: changing.bio })
       //  {} ened ehleed oorchloh baganaa bicheed dragaar ni oorchlsn punktsee bichne
       .eq("id", userId);
-      getInfo();
+    getInfo();
   };
- 
 
   return (
     <div className="flex min-h-screen flex-col items-center gap-4 bg-neutral-50 px-4 py-8">
@@ -145,7 +142,12 @@ console.log(profile, "profile")
                         <DialogTrigger>Settings</DialogTrigger>
                         <DialogContent>
                           <input
-                            onChange={(e) => setChanging({...changing , username : e.target.value})}
+                            onChange={(e) =>
+                              setChanging({
+                                ...changing,
+                                username: e.target.value,
+                              })
+                            }
                             placeholder="name"
                             type="text"
                             value={changing.username}
@@ -154,12 +156,18 @@ console.log(profile, "profile")
                             placeholder="bio"
                             value={changing.bio}
                             type="text"
-                            onChange={(e) => setChanging({...changing , bio: e.target.value})}
+                            onChange={(e) =>
+                              setChanging({ ...changing, bio: e.target.value })
+                            }
                           />
-                          <input 
-                          onChange={(e)=> setChanging({...changing , profileImage: e.target.value})}
-                          type="file"
-                          
+                          <input
+                            onChange={(e) =>
+                              setChanging({
+                                ...changing,
+                                profileImage: e.target.value,
+                              })
+                            }
+                            type="file"
                           />
                           <button onClick={handleChange}>update</button>
                         </DialogContent>
@@ -222,4 +230,5 @@ console.log(profile, "profile")
     </div>
   );
 };
+
 export default Profile;

@@ -1,11 +1,12 @@
 import { Suspense } from "react";
-import Profile from "./[userId]/page";
+import Comments from "./page";
+
 
 export default function RootLayout() {
   return (
     <div >
       <Suspense fallback={<p>Loading search…</p>}>
-        <Profile />
+        <Comments />
       </Suspense>
     </div>
   );
