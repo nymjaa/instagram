@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { compareAsc, format, formatDistanceToNowStrict } from "date-fns";
 import { ChevronLeft } from 'lucide-react';
-const comments = () => {
+const Comments = () => {
   const router = useRouter();
   const supabase = supabaseClient();
   const params = useParams();
@@ -100,4 +100,4 @@ const comments = () => {
     </div>
   );
 };
-export default comments;
+export default Comments;
